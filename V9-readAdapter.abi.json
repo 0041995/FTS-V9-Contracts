@@ -1,0 +1,5 @@
+[
+  "function v8State(address user) view returns (uint256 pendingQuota, bool machineActive, uint256 trancheCount, uint256 activeTrancheCount, uint256 lpAmount, uint256 usdtLeg, uint256 ftsLeg, bool lockActive)",
+  "function v9QuotaState(address queue, address user) view returns (uint256 pending, uint256 available, uint256 listed, uint256 historical)",
+  "function referralState(address queue, address user) view returns (address referrer, uint256 directCount, bool joined)"
+]

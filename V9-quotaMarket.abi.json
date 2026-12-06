@@ -1,0 +1,15 @@
+[
+  "function nextOrderId() view returns (uint256)",
+  "function feeRecipient() view returns (address)",
+  "function newOrdersPaused() view returns (bool)",
+  "function setNewOrdersPaused(bool paused)",
+  "function orders(uint256 orderId) view returns (address seller, uint256 quotaAmount, uint256 salePriceUsdt, uint256 feeDeposit, uint64 deadline, uint8 status)",
+  "function createQuotaOrder(uint256 quotaAmount, uint256 salePriceUsdt, uint64 deadline) returns (uint256)",
+  "function fillQuotaOrder(uint256 orderId)",
+  "function cancelQuotaOrder(uint256 orderId)",
+  "function cancelExpiredOrder(uint256 orderId)",
+  "event OrderCreated(uint256 indexed orderId, address indexed seller, uint256 quotaAmount, uint256 salePriceUsdt, uint256 feeDeposit, uint64 deadline)",
+  "event OrderFilled(uint256 indexed orderId, address indexed seller, address indexed buyer, uint256 quotaAmount, uint256 salePriceUsdt, uint256 feePaid)",
+  "event OrderCancelled(uint256 indexed orderId, address indexed seller, uint256 feeRefunded)",
+  "event OrderExpiredRefunded(uint256 indexed orderId, address indexed seller, address indexed caller, uint256 feeRefunded)"
+]

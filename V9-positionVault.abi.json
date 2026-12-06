@@ -1,0 +1,22 @@
+[
+  "function nextPositionId() view returns (uint256)",
+  "function totalLpLocked() view returns (uint256)",
+  "function currentDay() view returns (uint256)",
+  "function positions(uint256 positionId) view returns (address account, uint256 lpAmount, uint256 initialUsdtLeg, uint256 initialFtsLeg, uint256 quotaUsd, uint256 releasedUsd, uint256 startDay, uint256 claimedDays, bool machineDone, bool lockActive, uint8 source, address offeredTo, uint256 transferCount)",
+  "function positionIdsOf(address account, uint256 index) view returns (uint256)",
+  "function pendingPosition(uint256 positionId) view returns (uint256)",
+  "function activePositionCount(address account) view returns (uint256)",
+  "function combinedActiveCount(address account) view returns (uint256)",
+  "function claimPosition(uint256 positionId) returns (uint256)",
+  "function claimAllPositions() returns (uint256)",
+  "function withdrawPosition(uint256 positionId, uint256 minUsdt, uint256 minFts) returns (uint256 usdtOut, uint256 ftsOut)",
+  "function offerPosition(uint256 positionId, address receiver)",
+  "function acceptPosition(uint256 positionId)",
+  "function cancelPositionOffer(uint256 positionId)",
+  "event PositionCreated(uint256 indexed positionId, address indexed account, uint256 lpAmount, uint256 usdtLeg, uint256 ftsLeg, uint256 quotaUsd, uint8 source)",
+  "event PositionClaimed(uint256 indexed positionId, address indexed account, uint256 ftsAmount, uint256 usdAmount, uint256 claimedDays)",
+  "event PositionWithdrawn(uint256 indexed positionId, address indexed account, uint256 lpAmount, uint256 usdtOut, uint256 ftsToMining, uint256 forfeitedUsd, uint256 claimFts)",
+  "event PositionOffered(uint256 indexed positionId, address indexed account, address indexed receiver)",
+  "event PositionOfferCancelled(uint256 indexed positionId, address indexed account, address indexed receiver)",
+  "event PositionTransferred(uint256 indexed positionId, address indexed from, address indexed to, uint256 claimFts, uint256 transferCount)"
+]

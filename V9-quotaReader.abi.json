@@ -1,0 +1,6 @@
+[
+  "function pendingQuotaUsd(address user) view returns (uint256)",
+  "function availableTransferableUsd(address user) view returns (uint256)",
+  "function listedTransferableUsd(address user) view returns (uint256)",
+  "function lockedHistoricalUsd(address user) view returns (uint256)"
+]

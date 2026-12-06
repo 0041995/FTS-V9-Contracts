@@ -1,0 +1,6 @@
+[
+  "function migrations(address user) view returns (bytes32 snapshotHash, uint256 usdtBudget, uint256 ftsBudget, uint256 totalLpWeight, uint256 usdtUsed, uint256 ftsUsed, uint256 nextIndex, bool active, bool done)",
+  "function positionSeeds(address user, uint256 index) view returns (uint256 lpWeight, uint256 quotaUsd, uint256 releasedUsd, uint256 startDay, uint256 claimedDays, bool machineDone)",
+  "function positionSeedCount(address user) view returns (uint256)",
+  "function migrateNext(uint8 batchSize, uint16 slippageBps)"
+]

@@ -1,0 +1,39 @@
+{
+  "chain": "BSC (chainId 56)",
+  "captured_at": "2026-12-06",
+  "source": "https://fatris.fans/assets/abi-DJNibkJD.js (V9Page 懒加载 ABI chunk)",
+  "frontend_route": "/dapp/v9",
+  "status": "NOT_OPEN",
+  "status_detail": "线上构建中 VITE_P2_V9 开关未置 1，且 VITE_P2_V9_* 地址均未公布（前端全部回落零地址），页面显示「V9 尚未开放：合约部署和公开配置完成后开放」",
+  "env_keys": {
+    "flag": "VITE_P2_V9 (需为 \"1\")",
+    "queue": "VITE_P2_V9_QUEUE",
+    "positionVault": "VITE_P2_V9_POSITION_VAULT",
+    "quotaMarket": "VITE_P2_V9_QUOTA_MARKET",
+    "migrationHelper": "VITE_P2_V9_MIGRATION_HELPER",
+    "readAdapter": "VITE_P2_V9_READ_ADAPTER",
+    "deployBlock": "VITE_P2_V9_DEPLOY_BLOCK (当前 \"0\")"
+  },
+  "shared_addresses_from_v8": {
+    "usdt": "0x55d398326f99059fF775485246999027B3197955",
+    "fts": "0xe27023ef180541ce8dce4f507c7914b1f59fd96c",
+    "pair": "0x8f5bEC297be70136fCfff412150e0f8ADe8e4Bf3"
+  },
+  "abi_files": {
+    "V9-quotaMarket.abi.json": "额度集市 (createQuotaOrder/fillQuotaOrder/cancelQuotaOrder/cancelExpiredOrder/orders 六字段/暂停开关/四个订单事件)",
+    "V9-positionVault.abi.json": "独立矿机仓位库 (positions 十三字段/claimPosition/claimAllPositions/withdrawPosition 单台撤仓/offerPosition/acceptPosition 赠与/五个仓位事件)",
+    "V9-migrationHelper.abi.json": "V8→V9 迁移 (migrations 快照与预算/positionSeeds/migrateNext 每批最多2台)",
+    "V9-readAdapter.abi.json": "只读聚合 (v8State/v9QuotaState/referralState)",
+    "V9-quotaReader.abi.json": "额度读取 (pendingQuotaUsd/availableTransferableUsd/listedTransferableUsd/lockedHistoricalUsd)",
+    "V9-pairHelper.abi.json": "DEX 交易对辅助 (getReserves/totalSupply/token0)"
+  },
+  "operator_panel": "运营后台含 V9ReadOnlyPanel（订单/仓位/迁移只读对账、LP 对账、手续费地址、新单暂停开关），同样处于未开放门控下",
+  "business_rules_from_frontend": [
+    "中奖额度不是 USDT 或已到账 FTS，是合约内部记账单位；买方获得待组机额度，后续组机仍需按规则支付 USDT 腿",
+    "卖方押金按额度面值 3% 计算，与售价无关；撤单或过期后全额退回",
+    "额度至少 1U，售价和有效天数必须大于 0；历史额度不可转",
+    "撤仓先结算本台产出，未释放额度永久作废；USDT 腿退当前钱包，FTS 腿回矿池；其他矿机 LP 与进度不受影响",
+    "矿机赠与不收 USDT，线下自行核对对方身份；单台撤出默认滑点下限为池子储备估算的 95%",
+    "GL7/V8 老资产不隐藏、不强制迁移；迁移预算为 USDT+FTS 双腿，中断后可从当前批次继续"
+  ]
+}
