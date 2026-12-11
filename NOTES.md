@@ -1,7 +1,9 @@
 # 档案说明
 
-- 本仓库仅存档 fatris.fans 前端 bundle 中已出现的 **V9 合约 ABI 与前端业务规则**，不含任何合约部署代码。
-- 采集时间：2026-12-06。采集时 V9 尚未开放：`VITE_P2_V9` 开关未置 1，五个 V9 合约地址（QUEUE / POSITION_VAULT / QUOTA_MARKET / MIGRATION_HELPER / READ_ADAPTER）均未公布，页面提示「合约部署和公开配置完成后开放」。
-- `raw-abi-chunk.js` 为站点原始压缩 chunk（`https://fatris.fans/assets/abi-DJNibkJD.js`）；六个 `V9-*.abi.json` 是其中按用途拆分的人读 ABI（ethers.js human-readable 格式）。
-- `v9-contracts.json` 记录环境变量键名、当前状态、共享地址与前端可见的业务规则。
-- ABI 为前端声明，合约实际部署后需以链上字节码与浏览器验证源码为准。
+- 2026-12-06：首次归档。当时 V9 开关未置 1、地址未公布，仅存档前端声明的 ABI（6 组，见 abi/ 与历史提交）。
+- 2026-12-11：更新归档。V9 地址已全部公布并链上验证部署（eth_getCode 非空），V9 队列已实际运行（10U 房第 99 轮）。新增：
+  - `v9-contracts.json` — 地址档案 + 链上快照 + selector 审计（含推荐人不可解绑结论）
+  - `selectors/` — 10 个合约的字节码 PUSH4 选择器清单 + 已知签名字典（4byte 反查部分结果）
+  - `FSTAR-NOTES.md` — FStar 子生态（"子币"）观察记录（前端已预留、合约未配置）
+  - `raw-index-bundle.js` — 2026-12-11 官网主 bundle 原始文件（溯源）
+- 边界：abi/ 中 JSON 为**前端声明** ABI，字节码 selector 清单为**链上事实**；两者出现出入时以链上字节码与（若源码验证可得的）浏览器源码为准。
